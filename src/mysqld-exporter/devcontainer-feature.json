@@ -1,6 +1,6 @@
 {
     "id": "mysqld-exporter",
-    "version": "1.0.10",
+    "version": "1.0.11",
     "name": "Prometheus MySQL Exporter (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/mysqld-exporter",
     "description": "Prometheus exporter for MySQL server metrics.",

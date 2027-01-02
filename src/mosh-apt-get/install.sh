@@ -14,7 +14,7 @@ ensure_nanolayer nanolayer_location "v1.0.0"
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/apt-get-packages:1.0.12" \
+    "ghcr.io/mamanakis/devcontainers-features/apt-get-packages:1.0.13" \
     --option packages='mosh'
 
 echo 'Done!'

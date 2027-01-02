@@ -21,7 +21,7 @@ ensure_nanolayer nanolayer_location "v1.0.0"
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/bash-command:1.0.6" \
+    "ghcr.io/mamanakis/devcontainers-features/bash-command:1.0.7" \
     --option command='echo sdkman_auto_answer=true > ${SDKMAN_DIR}/etc/config'
 
 "$nanolayer_location" \

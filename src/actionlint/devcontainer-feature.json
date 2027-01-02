@@ -1,6 +1,6 @@
 {
     "id": "actionlint",
-    "version": "1.0.14",
+    "version": "1.0.15",
     "name": "actionlint (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/actionlint",
     "description": "Static checker for GitHub Actions workflow files.",

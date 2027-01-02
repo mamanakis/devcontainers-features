@@ -8,7 +8,7 @@ ensure_nanolayer nanolayer_location "v1.0.0"
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1.1.5" \
+    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1.1.6" \
     --option plugin='ruby' \
     --option version="${VERSION:-latest}" \
     --option buildDeps='build-essential,gnupg2,libreadline-dev,procps,dirmngr,gawk,autoconf,automake,bison,libffi-dev,libgdbm-dev,libncurses-dev,libsqlite3-dev,libtool,libyaml-dev,pkg-config,sqlite3,zlib1g-dev,libgmp-dev,libssl-dev'

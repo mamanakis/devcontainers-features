@@ -13,7 +13,7 @@ unset GITHUB_API_TOKEN GITHUB_TOKEN GH_TOKEN
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1.1.5" \
+    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1.1.6" \
     --option plugin='chezscheme' \
     --option version="${VERSION:-latest}" \
     --option latestVersionPattern='1[0-9]' \

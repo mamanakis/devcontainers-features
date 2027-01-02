@@ -1,6 +1,6 @@
 {
     "id": "cloudinary-cli",
-    "version": "1.0.22",
+    "version": "1.0.23",
     "name": "cloudinary-cli (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/cloudinary-cli",
     "description": "Cloudinary CLI.",

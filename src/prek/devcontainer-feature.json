@@ -1,6 +1,6 @@
 {
     "id": "prek",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "name": "prek (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/prek",
     "description": "prek is a faster, dependency-free alternative to pre-commit, re-engineered in Rust.",

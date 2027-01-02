@@ -22,7 +22,7 @@ fi
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.31" \
+    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.32" \
     --option repo='ko-build/ko' \
     --option binaryNames='ko' \
     --option assetRegex="$ASSET_REGEX" \

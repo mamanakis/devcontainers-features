@@ -567,20 +567,20 @@ class TestDagTools(unittest.TestCase):
             tpl = root / "templates" / "gh-release"
             tpl.mkdir(parents=True)
             (tpl / "install.sh").write_text(
-                '#!/bin/sh\nensure_nanolayer nanolayer_location "v1.0.0"\n', encoding="utf-8"
+                '#!/bin/sh\nensure_nanolayer nanolayer_location "v0.8.0"\n', encoding="utf-8"
             )
             _write_feature(
                 src,
                 "gh-release",
                 "1.0.31",
-                install_sh='#!/bin/sh\nensure_nanolayer nanolayer_location "v1.0.0"\n',
+                install_sh='#!/bin/sh\nensure_nanolayer nanolayer_location "v0.8.0"\n',
             )
             _write_feature(
                 src,
                 "act",
                 "1.0.20",
                 install_sh=(
-                    '#!/bin/sh\nensure_nanolayer nanolayer_location "v1.0.0"\n'
+                    '#!/bin/sh\nensure_nanolayer nanolayer_location "v0.8.0"\n'
                     f'"{dag.DEFAULT_NAMESPACE}/gh-release:1.0.31"\n'
                 ),
             )
@@ -589,7 +589,7 @@ class TestDagTools(unittest.TestCase):
             w0_updated = dag.bump_nanolayer_version(src, "v1.0.0", wave=0)
             self.assertEqual(w0_updated, [("gh-release", "1.0.31", "1.0.32")])
             self.assertIn('"v1.0.0"', (src / "gh-release" / "install.sh").read_text(encoding="utf-8"))
-            self.assertIn('"v1.0.0"', (src / "act" / "install.sh").read_text(encoding="utf-8"))
+            self.assertIn('"v0.8.0"', (src / "act" / "install.sh").read_text(encoding="utf-8"))
 
             # Phase 2: Wave 1+ with cascade + templates (single patch bump for act)
             w1_updated = dag.bump_nanolayer_version(

@@ -14,7 +14,7 @@ ensure_nanolayer nanolayer_location "v1.0.0"
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.31" \
+    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.32" \
     --option repo='ahmetb/kubectx' \
     --option binaryNames='kubectx' \
     --option assetRegex='kubectx.*' \
@@ -23,7 +23,7 @@ ensure_nanolayer nanolayer_location "v1.0.0"
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.31" \
+    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.32" \
     --option repo='ahmetb/kubectx' \
     --option binaryNames='kubens' \
     --option assetRegex='kubens.*' \

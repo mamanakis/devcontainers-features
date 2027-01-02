@@ -22,7 +22,7 @@ ensure_nanolayer nanolayer_location "v1.0.0"
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.31" \
+    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.32" \
     --option repo='actions/runner' \
     --option binaryNames='run.sh' \
     --option binLocation="${_REMOTE_USER_HOME}/.local/bin" \

@@ -19,14 +19,14 @@ ensure_nanolayer nanolayer_location "v1.0.0"
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/npm-package:1.1.4" \
+    "ghcr.io/mamanakis/devcontainers-features/npm-package:1.1.5" \
     --option package='@shopify/cli' \
     --option version="${VERSION:-latest}"
 
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/npm-package:1.1.4" \
+    "ghcr.io/mamanakis/devcontainers-features/npm-package:1.1.5" \
     --option package='@shopify/theme' \
     --option version="${VERSION:-latest}"
 

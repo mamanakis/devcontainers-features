@@ -1,6 +1,6 @@
 {
     "id": "exa",
-    "version": "1.0.23",
+    "version": "1.0.24",
     "name": "exa (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/exa",
     "description": "exa is a modern replacement for ls. No longer maintained; use eza instead",

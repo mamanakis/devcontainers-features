@@ -27,7 +27,7 @@ esac
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.31" \
+    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.32" \
     --option repo='schollz/croc' \
     --option binaryNames='croc' \
     --option version="${VERSION:-latest}" \

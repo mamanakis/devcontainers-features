@@ -16,7 +16,7 @@ ensure_nanolayer nanolayer_location "v1.0.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1.1.5" \
+    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1.1.6" \
     --option plugin='clojure' --option version="$VERSION"
 
 

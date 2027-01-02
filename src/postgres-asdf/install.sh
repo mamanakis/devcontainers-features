@@ -8,7 +8,7 @@ ensure_nanolayer nanolayer_location "v1.0.0"
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1.1.5" \
+    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1.1.6" \
     --option plugin='postgres' \
     --option version="${VERSION:-latest}" \
     --option buildDeps='build-essential,bison,flex,libssl-dev,libreadline-dev,zlib1g-dev,libcurl4-openssl-dev,uuid-dev,icu-devtools,libicu-dev,pkg-config'

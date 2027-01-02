@@ -36,7 +36,7 @@ if [ -n "${PACKAGES:-}" ]; then
         "$nanolayer_location" \
             install \
             devcontainer-feature \
-            "ghcr.io/mamanakis/devcontainers-features/npm-package:1.1.4" \
+            "ghcr.io/mamanakis/devcontainers-features/npm-package:1.1.5" \
             --option package="$name" \
             --option version="$version"
     done

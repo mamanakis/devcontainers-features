@@ -1,6 +1,6 @@
 {
     "id": "auditjs",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "name": "AuditJS (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/auditjs",
     "description": "AuditJS audits an NPM package.json file to identify known vulnerabilities.",

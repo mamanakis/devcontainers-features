@@ -14,7 +14,7 @@ ensure_nanolayer nanolayer_location "v1.0.0"
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/pipx-package:1.1.17" \
+    "ghcr.io/mamanakis/devcontainers-features/pipx-package:1.1.18" \
     --option package='glances[action,browser,cloud,cpuinfo,docker,export,folders,gpu,graph,ip,raid,snmp,web,wifi]' \
     --option version="${VERSION:-latest}"
 

@@ -14,7 +14,7 @@ ensure_nanolayer nanolayer_location "v1.0.0"
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/bash-command:1.0.6" \
+    "ghcr.io/mamanakis/devcontainers-features/bash-command:1.0.7" \
     --option command='[[ "$(ldd --version | grep -Eoh '2\.[0-9]+$'  | sed 's/2.//')" > "33" ]] && echo "gclib version is compatible" && exit 0 || echo "glibc version is lower than the minimum required (2.34). exiting" && exit 1'
 
 "$nanolayer_location" \
@@ -27,7 +27,7 @@ ensure_nanolayer nanolayer_location "v1.0.0"
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/bash-command:1.0.6" \
+    "ghcr.io/mamanakis/devcontainers-features/bash-command:1.0.7" \
     --option command='echo sdkman_auto_answer=true > ${SDKMAN_DIR}/etc/config'
 
 "$nanolayer_location" \

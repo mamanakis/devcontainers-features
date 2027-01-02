@@ -1,6 +1,6 @@
 {
     "id": "eza",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "name": "eza (via GitHub Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/eza",
     "description": "eza is a modern replacement for ls.",

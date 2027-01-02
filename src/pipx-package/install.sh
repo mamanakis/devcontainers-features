@@ -83,7 +83,7 @@ install_via_pipx() {
 			fi
 
 			if [ -n "$sys_packages" ]; then
-				ensure_nanolayer nanolayer_location "v0.8.0"
+				ensure_nanolayer nanolayer_location "v1.0.0"
 				"$nanolayer_location" install pkg "$sys_packages"
 			fi
 		fi

@@ -34,7 +34,7 @@ Use this skill whenever authoring, debugging, or refactoring `install.sh` script
 
 | Guardrail | Requirement |
 | :--- | :--- |
-| **1. Bootstrap via `ensure_nanolayer` (or verified `.tgz`)** | Source `. ./library_scripts.sh` and call `ensure_nanolayer nanolayer_location "v0.8.0"` (or verify against `SHA256SUMS` in standalone Dockerfiles and remove `/tmp/nanolayer` in the same `RUN` layer). Never run `pip install nanolayer`. |
+| **1. Bootstrap via `ensure_nanolayer` (or verified `.tgz`)** | Source `. ./library_scripts.sh` and call `ensure_nanolayer nanolayer_location "v1.0.0"` (or verify against `SHA256SUMS` in standalone Dockerfiles and remove `/tmp/nanolayer` in the same `RUN` layer). Never run `pip install nanolayer`. |
 | **2. Flag-injection & empty-token protection** | `nanolayer` rejects empty package/PPA tokens and any package, `\|` candidate, or PPA token starting with `-`. Validate user-supplied feature options before passing them as package specs. |
 | **3. Secret hygiene** | Never inline `GITHUB_TOKEN` or `GH_TOKEN` into echoed or logged shell command strings; keep them exported in the environment (or mounted under `/run/secrets/`) so `nanolayer` reads them directly. |
 | **4. Single-layer execution & LF endings** | Keep temporary dependency installation, binary extraction, and cleanup inside the same `RUN` / `install.sh` invocation, maintain `set -eu` safety, and save all `.sh` files with LF (`\n`) line endings. |

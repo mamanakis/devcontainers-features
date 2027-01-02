@@ -64,7 +64,7 @@ class TestDagTools(unittest.TestCase):
                 src,
                 "mid",
                 "1.0.0",
-                install_sh=f'ensure_nanolayer nl "v0.8.0"\n"{dag.DEFAULT_NAMESPACE}/base:1.0.2"\n',
+                install_sh=f'ensure_nanolayer nl "v1.0.0"\n"{dag.DEFAULT_NAMESPACE}/base:1.0.2"\n',
             )
             _write_feature(
                 src,
@@ -567,20 +567,20 @@ class TestDagTools(unittest.TestCase):
             tpl = root / "templates" / "gh-release"
             tpl.mkdir(parents=True)
             (tpl / "install.sh").write_text(
-                '#!/bin/sh\nensure_nanolayer nanolayer_location "v0.8.0"\n', encoding="utf-8"
+                '#!/bin/sh\nensure_nanolayer nanolayer_location "v1.0.0"\n', encoding="utf-8"
             )
             _write_feature(
                 src,
                 "gh-release",
                 "1.0.31",
-                install_sh='#!/bin/sh\nensure_nanolayer nanolayer_location "v0.8.0"\n',
+                install_sh='#!/bin/sh\nensure_nanolayer nanolayer_location "v1.0.0"\n',
             )
             _write_feature(
                 src,
                 "act",
                 "1.0.20",
                 install_sh=(
-                    '#!/bin/sh\nensure_nanolayer nanolayer_location "v0.8.0"\n'
+                    '#!/bin/sh\nensure_nanolayer nanolayer_location "v1.0.0"\n'
                     f'"{dag.DEFAULT_NAMESPACE}/gh-release:1.0.31"\n'
                 ),
             )
@@ -589,7 +589,7 @@ class TestDagTools(unittest.TestCase):
             w0_updated = dag.bump_nanolayer_version(src, "v1.0.0", wave=0)
             self.assertEqual(w0_updated, [("gh-release", "1.0.31", "1.0.32")])
             self.assertIn('"v1.0.0"', (src / "gh-release" / "install.sh").read_text(encoding="utf-8"))
-            self.assertIn('"v0.8.0"', (src / "act" / "install.sh").read_text(encoding="utf-8"))
+            self.assertIn('"v1.0.0"', (src / "act" / "install.sh").read_text(encoding="utf-8"))
 
             # Phase 2: Wave 1+ with cascade + templates (single patch bump for act)
             w1_updated = dag.bump_nanolayer_version(
@@ -1094,8 +1094,8 @@ class TestLibraryScriptsShell(unittest.TestCase):
             with _serve_directory(tmp_path) as base_url:
                 proc = self._run_sh(
                     f"""
-                    if ensure_nanolayer "bad-name" "v0.8.0" 2>/dev/null; then exit 1; fi
-                    if ensure_nanolayer "_nl_reserved" "v0.8.0" 2>/dev/null; then exit 1; fi
+                    if ensure_nanolayer "bad-name" "v1.0.0" 2>/dev/null; then exit 1; fi
+                    if ensure_nanolayer "_nl_reserved" "v1.0.0" 2>/dev/null; then exit 1; fi
                     if ensure_nanolayer "ok_name" "v0.8.0/../bad" 2>/dev/null; then exit 1; fi
                     if clean_download "{base_url}/missing.tgz" "{out_file}" 2>/dev/null; then exit 1; fi
                     [ ! -e "{out_file}" ]
@@ -1109,7 +1109,7 @@ class TestLibraryScriptsShell(unittest.TestCase):
     def test_ensure_nanolayer_download_and_auto_cleanup_on_exit(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = pathlib.Path(tmp)
-            rel_dir = tmp_path / "v0.8.0"
+            rel_dir = tmp_path / "v1.0.0"
             rel_dir.mkdir(parents=True)
             bin_src = tmp_path / "nanolayer"
             bin_src.write_bytes(b"#!/bin/sh\necho 'nanolayer 0.8.0'\n")
@@ -1129,7 +1129,7 @@ class TestLibraryScriptsShell(unittest.TestCase):
                     f"""
                     set -e
                     url="prev_url"
-                    ensure_nanolayer nl_bin "v0.8.0"
+                    ensure_nanolayer nl_bin "v1.0.0"
                     [ "$url" = "prev_url" ]
                     [ -x "$nl_bin" ]
                     [ "$("$nl_bin" --version)" = "nanolayer 0.8.0" ]
@@ -1351,7 +1351,7 @@ class TestFeatureStatus(unittest.TestCase):
                 "1.0.20",
                 install_sh=(
                     "#!/bin/sh\nset -e\n. ./library_scripts.sh\n"
-                    'ensure_nanolayer nl "v0.8.0"\n'
+                    'ensure_nanolayer nl "v1.0.0"\n'
                     f'"$nl" install devcontainer-feature "{dag.DEFAULT_NAMESPACE}/gh-release:1.0.31" '
                     "--option repo='nektos/act'\n"
                 ),
@@ -1362,7 +1362,7 @@ class TestFeatureStatus(unittest.TestCase):
                 "1.0.1",
                 install_sh=(
                     "#!/bin/sh\nset -e\n. ./library_scripts.sh\n"
-                    'ensure_nanolayer nl "v0.8.0"\n'
+                    'ensure_nanolayer nl "v1.0.0"\n'
                     f'"$nl" install devcontainer-feature "{dag.DEFAULT_NAMESPACE}/gh-release:1.0.31" '
                     "--option repo='org/delta-a'\n"
                 ),
@@ -1373,7 +1373,7 @@ class TestFeatureStatus(unittest.TestCase):
                 "1.0.1",
                 install_sh=(
                     "#!/bin/sh\nset -e\n. ./library_scripts.sh\n"
-                    'ensure_nanolayer nl "v0.8.0"\n'
+                    'ensure_nanolayer nl "v1.0.0"\n'
                     f'"$nl" install devcontainer-feature "{dag.DEFAULT_NAMESPACE}/gh-release:1.0.31" '
                     "--option repo='org/delta-b'\n"
                 ),
@@ -1830,7 +1830,7 @@ class TestFeatureClassificationAndWorkarounds(unittest.TestCase):
                     "# Fail if not root\n"
                     'if [ "$(id -u)" -ne 0 ]; then\n    echo "run as root"\n    exit 1\nfi\n'
                     ". ./library_scripts.sh\n"
-                    'ensure_nanolayer nl "v0.8.0"\n'
+                    'ensure_nanolayer nl "v1.0.0"\n'
                     f'"$nl" install devcontainer-feature "{dag.DEFAULT_NAMESPACE}/gh-release:1.0.29" '
                     "--option repo='org/tool'\n"
                 ),
@@ -1841,13 +1841,13 @@ class TestFeatureClassificationAndWorkarounds(unittest.TestCase):
                 "1.0.0",
                 install_sh=(
                     "#!/bin/sh\nset -e\n. ./library_scripts.sh\n"
-                    'ensure_nanolayer nl "v0.8.0"\n'
+                    'ensure_nanolayer nl "v1.0.0"\n'
                     f'"$nl" install devcontainer-feature "{dag.DEFAULT_NAMESPACE}/gh-release:1.0.29"\n'
                     "curl -fsSL https://example.com/setup.sh | sh\n"
                 ),
             )
-            _write_feature(src, "bun-package", "1.0.5", install_sh='#!/bin/sh\nensure_nanolayer nl "v0.8.0"\n')
-            _write_feature(src, "uv-tool", "1.0.5", install_sh='#!/bin/sh\nensure_nanolayer nl "v0.8.0"\n')
+            _write_feature(src, "bun-package", "1.0.5", install_sh='#!/bin/sh\nensure_nanolayer nl "v1.0.0"\n')
+            _write_feature(src, "uv-tool", "1.0.5", install_sh='#!/bin/sh\nensure_nanolayer nl "v1.0.0"\n')
             _write_feature(src, "standalone-feat", "1.0.0", install_sh="#!/bin/sh\necho standalone\n")
 
             nodes = dag.load_features(src)
@@ -1866,13 +1866,13 @@ class TestFeatureClassificationAndWorkarounds(unittest.TestCase):
 
     def test_detect_workarounds_catches_make_gpp_build_deps(self) -> None:
         sh = (
-            'ensure_nanolayer nl "v0.8.0"\n'
+            'ensure_nanolayer nl "v1.0.0"\n'
             '"$nl" install devcontainer-feature "ghcr.io/mamanakis/devcontainers-features/apt-get-packages:1.0.10" '
             "--option packages='python3,make,g++'\n"
             '"$nl" install devcontainer-feature "ghcr.io/mamanakis/devcontainers-features/npm-package:1.0.7" '
             "--option package='n8n'\n"
         )
-        found = audit_conventions.detect_workarounds(sh, "v0.8.0")
+        found = audit_conventions.detect_workarounds(sh, "v1.0.0")
         self.assertEqual([w["id"] for w in found], ["NL-BUILD-DEPS"])
         self.assertTrue(found[0]["ready_to_retire"])
 
@@ -1921,8 +1921,8 @@ class TestPhase5And6Tools(unittest.TestCase):
             self.assertIn("extraFlag", rep.uncovered_options)
             self.assertTrue(any("pin drift" in w for w in rep.warnings))
             self.assertTrue(any("nanolayer drift" in w for w in rep.warnings))
-            self.assertTrue(audit_conventions.is_ready_to_retire("v0.8.0", "v0.8.0"))
-            self.assertFalse(audit_conventions.is_ready_to_retire("unreleased", "v0.8.0"))
+            self.assertTrue(audit_conventions.is_ready_to_retire("v1.0.0", "v1.0.0"))
+            self.assertFalse(audit_conventions.is_ready_to_retire("unreleased", "v1.0.0"))
 
     def test_generate_scenarios_orthogonal_packing_alpine_and_heavy_pruning(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

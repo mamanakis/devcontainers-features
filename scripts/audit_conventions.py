@@ -20,7 +20,7 @@ import dag  # noqa: E402
 import lint_shell  # noqa: E402
 import sync_library_scripts  # noqa: E402
 
-DEFAULT_NANOLAYER_VERSION = "v0.8.0"
+DEFAULT_NANOLAYER_VERSION = "v1.0.0"
 UPSTREAM_TO_FAMILY: dict[str, str] = {
     "gh-release": "gh-release",
     "apt-get-packages": "apt-get",
@@ -65,25 +65,25 @@ WORKAROUND_RULES: tuple[WorkaroundRule, ...] = (
     WorkaroundRule(
         "NL-ARCH-X86",
         "Overrides nanolayer architecture/bitness asset filters",
-        "v0.8.0",
+        "v1.0.0",
         "Verify with gh-release --dry-run --json, then remove --no-filter-assets-by-architecture / --no-filter-assets-by-bitness override",
     ),
     WorkaroundRule(
         "NL-LIBC-MUSL",
         "Manual Alpine/musl libc or 64bit assetRegex branching",
-        "v0.8.0",
+        "v1.0.0",
         "Convert custom arch/libc shell block to standard gh-release",
     ),
     WorkaroundRule(
         "NL-COMPACT-ARCH",
         "Manual uname -m compact arch / _static assetRegex mapping",
-        "v0.8.0",
+        "v1.0.0",
         "Strip uname -m block and redundant assetRegex",
     ),
     WorkaroundRule(
         "NL-BUILD-DEPS",
         "Manual apt-get-packages native build toolchain alongside npm/asdf",
-        "v0.8.0",
+        "v1.0.0",
         "Replace manual install/purge & distro blocks with install pkg --ephemeral or Wave 0 buildDeps",
     ),
 )

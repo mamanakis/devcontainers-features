@@ -67,7 +67,7 @@ if [ -n "${LIBNAME:-}" ]; then
     esac
 fi
 
-ensure_nanolayer nanolayer_location "v0.8.0"
+ensure_nanolayer nanolayer_location "v1.0.0"
 
 if [ -z "${nanolayer_location:-}" ] || { [ ! -x "$nanolayer_location" ] && ! command -v "$nanolayer_location" >/dev/null 2>&1; }; then
     echo "Error: failed to locate an executable nanolayer binary" >&2

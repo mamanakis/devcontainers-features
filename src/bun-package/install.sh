@@ -53,7 +53,7 @@ if ! command -v bun >/dev/null 2>&1 || [ "${BUN_VERSION}" != "latest" ]; then
         exit 1
     fi
 
-    ensure_nanolayer nanolayer_location "v0.8.0"
+    ensure_nanolayer nanolayer_location "v1.0.0"
     "$nanolayer_location" install pkg 'ca-certificates,curl,unzip,tar,libstdc++6|libstdc++|gcc-libs,libgcc-s1|libgcc|libgcc_s1|gcc-libs'
 
     if [ "${architecture}" = "x86_64" ]; then

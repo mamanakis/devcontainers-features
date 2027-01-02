@@ -3,7 +3,7 @@ set -eu
 
 . ./library_scripts.sh
 
-ensure_nanolayer nanolayer_location "v0.8.0"
+ensure_nanolayer nanolayer_location "v1.0.0"
 
 if [ -f /etc/alpine-release ]; then
     ASSET_REGEX='^opengrep_(linux|musllinux)_(x86|aarch64)$'

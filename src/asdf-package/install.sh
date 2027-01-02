@@ -89,7 +89,7 @@ if [ -n "${BUILDDEPS}" ]; then
     pkgs="${pkgs},${normalized_build_deps}"
 fi
 
-ensure_nanolayer nanolayer_location "v0.8.0"
+ensure_nanolayer nanolayer_location "v1.0.0"
 "$nanolayer_location" install pkg "${pkgs}"
 
 if [ -z "${_REMOTE_USER:-}" ] || [ "${_REMOTE_USER}" = "auto" ] || [ "${_REMOTE_USER}" = "automatic" ]; then

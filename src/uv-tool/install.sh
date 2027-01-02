@@ -45,7 +45,7 @@ validate_non_flag "from" "${FROM}"
 validate_non_flag "with-executables-from" "${WITH_EXECUTABLES_FROM}"
 validate_non_flag "python" "${PYTHON}"
 
-ensure_nanolayer nanolayer_location "v0.8.0"
+ensure_nanolayer nanolayer_location "v1.0.0"
 
 if ! command -v uv >/dev/null 2>&1 || [ "${UV_VERSION}" != "latest" ]; then
     architecture=$(detect_arch || true)

@@ -70,7 +70,7 @@ install_build_deps() {
 	fi
 	validate_csv_tokens "buildDeps" "$BUILDDEPS" "true"
 	normalized_deps=$(normalize_build_deps "$BUILDDEPS")
-	ensure_nanolayer nanolayer_location "v0.8.0"
+	ensure_nanolayer nanolayer_location "v1.0.0"
 	"$nanolayer_location" install pkg "$normalized_deps"
 }
 
@@ -115,7 +115,7 @@ ensure_node_and_npm() {
 
 	if [ "$need_node" -eq 1 ]; then
 		echo "Installing node (${NODEVERSION}) and npm..."
-		ensure_nanolayer nanolayer_location "v0.8.0"
+		ensure_nanolayer nanolayer_location "v1.0.0"
 		if ! command -v bash >/dev/null 2>&1; then
 			"$nanolayer_location" install pkg bash
 		fi

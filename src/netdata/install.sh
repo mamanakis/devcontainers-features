@@ -6,7 +6,7 @@ set -eu
 
 require_root
 
-ensure_nanolayer nanolayer_location "v0.8.0"
+ensure_nanolayer nanolayer_location "v1.0.0"
 "$nanolayer_location" install pkg 'curl,ca-certificates'
 
 kickstart=$(mktemp)

@@ -9,7 +9,7 @@ set -eu
 # `ensure_nanolayer` is a POSIX function that will find any existing nanolayer installations,
 # and if missing - will download a temporary copy that automatically get deleted at the end
 # of the script
-ensure_nanolayer nanolayer_location "v0.8.0"
+ensure_nanolayer nanolayer_location "v1.0.0"
 
 # uv uses uv-`uname -m`-unknown-linux-gnu.tar.gz naming,
 # the default "arm64" filter for aarch64 would match a 32 bit arm binary instead

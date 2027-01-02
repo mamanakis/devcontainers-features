@@ -3,7 +3,7 @@ set -eu
 
 . ./library_scripts.sh
 
-ensure_nanolayer nanolayer_location "v0.8.0"
+ensure_nanolayer nanolayer_location "v1.0.0"
 
 # Work around upstream asdf-chezscheme bugs in lib/utils.bash:
 # 1. sort_versions sorts major version lexicographically (-k 1,1), ranking 9.x above 10.x.

@@ -71,7 +71,7 @@ elif [ "${USERNAME}" = "none" ] || ! id -u "${USERNAME}" >/dev/null 2>&1; then
     USERNAME="root"
 fi
 
-ensure_nanolayer nanolayer_location "v0.8.0"
+ensure_nanolayer nanolayer_location "v1.0.0"
 "$nanolayer_location" install pkg 'curl,ca-certificates,zip,unzip,sed,tar,gzip,findutils,bash,shadow|shadow-utils|passwd'
 
 if ! grep -q "^sdkman:" /etc/group; then

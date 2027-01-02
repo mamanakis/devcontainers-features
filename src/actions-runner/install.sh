@@ -10,7 +10,7 @@ set -eu
 # and if missing - will download a temporary copy that automatically get deleted at the end
 # of the script
 resolve_remote_user_home
-ensure_nanolayer nanolayer_location "v0.8.0"
+ensure_nanolayer nanolayer_location "v1.0.0"
 
 "$nanolayer_location" \
     install \

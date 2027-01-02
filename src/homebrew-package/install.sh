@@ -43,7 +43,7 @@ install_via_homebrew() {
 		# source code: https://github.com/mamanakis/nanolayer
 		# `ensure_nanolayer` finds any existing nanolayer installation, and if missing,
 		# downloads a temporary copy that is automatically deleted when the script exits.
-		ensure_nanolayer nanolayer_location "v0.8.0"
+		ensure_nanolayer nanolayer_location "v1.0.0"
 
 		if ! command -v bash >/dev/null 2>&1; then
 			"$nanolayer_location" install pkg bash
